@@ -1,0 +1,17 @@
+<view class="screen poster">
+  <image class="bg" src="/assets/art/bg_pc2.svg" mode="aspectFill" />
+  <view class="scrim"></view>
+  <view class="vignette"></view>
+
+  <view class="poster__wrap" wx:if="{{!error}}">
+    <canvas type="2d" id="posterCanvas" class="poster__canvas" bindlongpress="onSave"></canvas>
+  </view>
+  <view class="poster__error" wx:if="{{error}}">
+    <text>{{error}}</text>
+  </view>
+
+  <view class="poster__actions" wx:if="{{!error}}">
+    <view class="btn btn--primary" bindtap="onSave">{{saving ? '保存中…' : '保存到相册'}}</view>
+    <view class="hint">长按画布也可以保存 · 右上角可分享给好友</view>
+  </view>
+</view>

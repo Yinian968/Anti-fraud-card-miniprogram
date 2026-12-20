@@ -1,0 +1,41 @@
+.poster__wrap {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 44rpx 0;
+}
+
+.poster__canvas {
+  width: 660rpx;
+  height: 1056rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 0 40rpx rgba(0, 0, 0, 0.6);
+}
+
+.poster__error {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: rgba(245, 239, 224, 0.7);
+}
+
+.poster__actions {
+  position: relative;
+  z-index: 3;
+  padding: 24rpx 56rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.poster__actions .hint {
+  margin-top: 16rpx;
+}

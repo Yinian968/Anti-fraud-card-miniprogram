@@ -1,0 +1,128 @@
+<view class="screen game">
+  <image class="bg" src="/assets/art/bg_pc2.svg" mode="aspectFill" />
+  <view class="scrim"></view>
+  <view class="vignette"></view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text>正在加载关卡…</text>
+  </view>
+
+  <view wx:elif="{{loadError}}" class="loading">
+    <text>{{loadError}}</text>
+  </view>
+
+  <block wx:else>
+    <!-- 顶部四维数值栏 -->
+    <view class="hud">
+      <view class="stat {{item.danger ? 'stat--danger' : ''}}" wx:for="{{meters}}" wx:key="key">
+        <view class="stat__top">
+          <text class="stat__label">{{item.zh}}</text>
+          <text class="stat__trend {{item.deltaClass}}" wx:if="{{item.deltaText}}">{{item.deltaText}}</text>
+        </view>
+        <text class="stat__value">{{item.value}}</text>
+        <view class="stat__track">
+          <view class="stat__fill" style="width: {{item.pct}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 回合栏 -->
+    <view class="roundbar" wx:if="{{view !== 'ended'}}">
+      <text class="roundbar__idx">第 {{roundNo}} / {{totalRounds}} 回合</text>
+      <text class="roundbar__act" wx:if="{{act}}">{{act}}</text>
+    </view>
+
+    <!-- 选牌视图 -->
+    <block wx:if="{{view === 'choosing' || view === 'followup'}}">
+      <view class="question">
+        <text wx:if="{{isFollowup}}" class="question__tag">追问 · {{followupTitle}}</text>
+        <text wx:elif="{{carry}}" class="question__tag">承接 · {{carry}}</text>
+        <text class="question__text">{{question}}</text>
+      </view>
+
+      <view class="card-area">
+        <view class="card {{flying ? 'card--flying' : ''}} {{dragging ? 'card--drag' : ''}}"
+          style="transform: translateX({{dragX}}px) rotate({{dragRot}}deg);"
+          bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd">
+          <image class="card__back" src="/assets/art/svg_classic_back.svg" mode="aspectFit" />
+          <image class="card__portrait" src="{{portrait}}" mode="aspectFit" />
+        </view>
+        <view class="card__who">内部渠道 · 老陈</view>
+
+        <view class="choices">
+          <view class="choice choice--left" bindtap="onChooseLeft">
+            <text class="choice__arrow">◁</text>
+            <text class="choice__text">{{leftText}}</text>
+          </view>
+          <view class="choice choice--right" bindtap="onChooseRight">
+            <text class="choice__text">{{rightText}}</text>
+            <text class="choice__arrow">▷</text>
+          </view>
+        </view>
+        <view class="hint">向左滑选 ◁ · 向右滑选 ▷</view>
+      </view>
+    </block>
+
+    <!-- 结果视图 -->
+    <block wx:elif="{{view === 'result' && result}}">
+      <view class="result">
+        <view class="result__round">第 {{roundNo}} 回合 · {{roundTitle}}</view>
+        <view class="result__choice">{{result.choiceLine}}</view>
+        <view class="result__reply" wx:if="{{result.reply}}">{{result.reply}}</view>
+
+        <view class="result__deltas" wx:if="{{result.deltas.length}}">
+          <text wx:for="{{result.deltas}}" wx:key="key" class="delta {{item.cls}}">{{item.zh}} {{item.text}}</text>
+        </view>
+
+        <view class="danger-card" wx:if="{{result.danger}}">
+          <image class="danger-card__icon" src="/assets/art/ui_skull.svg" mode="aspectFit" />
+          <view class="danger-card__body">
+            <text class="danger-card__name">{{result.danger.code}} · {{result.danger.name}}</text>
+            <text class="danger-card__text">{{result.danger.narration}}</text>
+          </view>
+        </view>
+
+        <view class="merge-line" wx:if="{{result.mergeText}}">
+          <text>{{result.mergeText}}</text>
+        </view>
+
+        <view class="ending-banner {{result.ending && result.ending.isWin ? 'ending-banner--win' : ''}}" wx:if="{{result.ending}}">
+          <text class="ending-banner__code">{{result.ending.isWin ? '🏆' : '☠'}} {{result.ending.code}} {{result.ending.name}}</text>
+          <text class="ending-banner__sub">{{result.ending.hitText}}</text>
+        </view>
+
+        <view class="btn btn--primary result__btn" bindtap="onContinue">{{result.ending ? '查看结局' : '继续'}}</view>
+      </view>
+    </block>
+
+    <!-- 结局视图 -->
+    <block wx:elif="{{view === 'ended' && ending}}">
+      <view class="ending {{ending.isWin ? 'ending--win' : ''}}">
+        <image class="ending__art" src="{{ending.art}}" mode="aspectFit" />
+        <view class="ending__content">
+          <text class="ending__label">{{ending.label}}</text>
+          <text class="ending__name">{{ending.name}}</text>
+          <text class="ending__sub" wx:if="{{ending.sub}}">{{ending.sub}}</text>
+          <text class="ending__text">{{ending.text}}</text>
+          <view class="ending__stats">
+            <view class="ending__stat">
+              <text class="ending__stat-v">{{ending.roundsDone}}/{{ending.totalRounds}}</text>
+              <text class="ending__stat-k">回合</text>
+            </view>
+            <view class="ending__stat">
+              <text class="ending__stat-v">{{ending.dangerCount}}</text>
+              <text class="ending__stat-k">危险卡</text>
+            </view>
+          </view>
+          <view class="ending__actions">
+            <view class="btn btn--primary" bindtap="onPoster">生成分享海报</view>
+            <view class="ending__row">
+              <view class="btn ending__half" bindtap="onRestart">再玩一次</view>
+              <view class="btn ending__half" bindtap="onBackHome">返回首页</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+</view>

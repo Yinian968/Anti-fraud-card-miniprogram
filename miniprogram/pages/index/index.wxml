@@ -1,0 +1,32 @@
+<view class="screen index">
+  <image class="bg" src="/assets/art/bg_pc2.svg" mode="aspectFill" />
+  <view class="scrim"></view>
+  <view class="vignette"></view>
+
+  <view class="index__content">
+    <view class="index__brand">
+      <text class="index__kicker">王权式反诈卡牌</text>
+      <view class="index__title">三十天</view>
+      <view class="index__title">温柔狩猎</view>
+      <view class="index__rule"></view>
+      <text class="index__subtitle">一张牌，一天。左右滑动，做出选择。</text>
+    </view>
+
+    <view class="level-card" wx:if="{{ready}}">
+      <text class="level-card__tag">第一关</text>
+      <text class="level-card__title">{{packTitle}}</text>
+      <text class="level-card__meta">共 {{totalRounds}} 回合 · 双轨选择 · 触线即败</text>
+    </view>
+
+    <view class="index__actions">
+      <view wx:if="{{hasSave}}" class="btn btn--primary" bindtap="onContinue">
+        <text class="btn__main">继续</text>
+        <text class="btn__sub">{{progressText}}</text>
+      </view>
+      <view class="btn {{hasSave ? '' : 'btn--primary'}}" bindtap="onStartNew">
+        {{hasSave ? '新的统治' : '开始游戏'}}
+      </view>
+      <view class="link" bindtap="onAbout">关于本作</view>
+    </view>
+  </view>
+</view>
