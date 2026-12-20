@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anti-fraud.local/schema/pack.schema.json",
+  "title": "反诈卡牌关卡包（schema v1）",
+  "description": "由 content/scripts/md2pack.mjs 从手写关卡 Markdown 生成；存在 pack_versions.payload。字段约束的最终裁判是 content/scripts/validate.mjs。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "meta", "rounds", "dangerCards", "endings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "meta": {
+      "type": "object",
+      "required": ["code", "title", "protagonist", "scamType", "totalRounds", "meters", "judgeOrder", "judgeTiming", "winEnding", "singleCardCap", "acts"],
+      "properties": {
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "protagonist": {
+          "type": "object",
+          "required": ["name", "identity"],
+          "properties": { "name": { "type": "string" }, "identity": { "type": "string" } }
+        },
+        "scamType": { "type": "string" },
+        "totalRounds": { "type": "integer", "minimum": 1 },
+        "meters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["key", "zh", "init", "min", "max", "fail", "countInCap"],
+            "properties": {
+              "key": { "type": "string" },
+              "zh": { "type": "string" },
+              "init": { "type": "integer" },
+              "min": { "type": "integer" },
+              "max": { "type": "integer" },
+              "countInCap": { "type": "boolean" },
+              "fail": {
+                "type": ["object", "null"],
+                "required": ["op", "value", "ending"],
+                "properties": {
+                  "op": { "enum": [">=", "<=", ">", "<", "=="] },
+                  "value": { "type": "integer" },
+                  "ending": { "type": "string", "pattern": "^G\\d+$" }
+                }
+              }
+            }
+          }
+        },
+        "judgeOrder": { "type": "array", "items": { "type": "string", "pattern": "^G\\d+$" } },
+        "judgeTiming": { "const": "immediate" },
+        "winEnding": { "type": "string", "pattern": "^W\\d+$" },
+        "singleCardCap": {
+          "type": "object",
+          "required": ["sumAbsMax", "meters"],
+          "properties": {
+            "sumAbsMax": { "type": "integer", "minimum": 0 },
+            "meters": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "acts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "name"],
+            "properties": { "from": { "type": "integer" }, "to": { "type": "integer" }, "name": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "index", "title", "carry", "question", "choices", "followup", "act"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^r\\d{2}$" },
+          "index": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "carry": { "type": "string" },
+          "question": { "type": "string" },
+          "act": { "type": "string" },
+          "choices": {
+            "type": "object",
+            "required": ["left", "right"],
+            "properties": {
+              "left": { "$ref": "#/$defs/choice" },
+              "right": { "$ref": "#/$defs/choice" }
+            }
+          },
+          "followup": {
+            "type": ["object", "null"],
+            "required": ["id", "title", "question", "choices"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^f\\d{2}$" },
+              "title": { "type": "string" },
+              "question": { "type": "string" },
+              "choices": {
+                "type": "object",
+                "required": ["left", "right"],
+                "properties": {
+                  "left": { "$ref": "#/$defs/choice" },
+                  "right": { "$ref": "#/$defs/choice" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dangerCards": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["code", "name", "narration"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^E\\d{2}$" },
+          "name": { "type": "string" },
+          "narration": { "type": "string" },
+          "endingHint": { "type": "string" },
+          "endingHintName": { "type": "string" }
+        }
+      }
+    },
+    "endings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["code", "type", "name", "condition", "text"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[GW]\\d+$" },
+          "type": { "enum": ["win", "fail"] },
+          "name": { "type": "string" },
+          "condition": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "deltas": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    },
+    "result": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["merge", "danger"] },
+        "text": { "type": "string" },
+        "code": { "type": "string", "pattern": "^E\\d{2}$" },
+        "name": { "type": "string" },
+        "narration": { "type": "string" },
+        "endingHint": { "type": "string" },
+        "endingHintName": { "type": "string" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["side", "text", "deltas", "reply", "result"],
+      "properties": {
+        "side": { "enum": ["left", "right"] },
+        "text": { "type": "string" },
+        "deltas": { "$ref": "#/$defs/deltas" },
+        "reply": { "type": ["string", "null"] },
+        "result": { "oneOf": [{ "$ref": "#/$defs/result" }, { "type": "null" }] }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "pack": {
+    "id": "level_02",
+    "schemaVersion": 1,
+    "title": "周野 ·「游戏主播」——低价显卡·私下交易（20 张）",
+    "totalRounds": 20
+  },
+  "stats": {
+    "rounds": 20,
+    "followups": 4,
+    "dangerCards": 24,
+    "endings": 4,
+    "meters": 4
+  },
+  "reachability": {
+    "endings": {
+      "G3": {
+        "reachable": true,
+        "examplePath": "R01:▷ R02:▷ R03:▷ R04:▷ "
+      },
+      "G7": {
+        "reachable": true,
+        "examplePath": "R01:◁ R02:◁ R03:◁ R04:◁ R05:▷◁ R06:◁ R07:◁ R08:▷ "
+      },
+      "G1": {
+        "reachable": true,
+        "examplePath": "R01:◁ R02:◁ R03:▷ R04:◁ R05:◁ R06:▷ R07:▷ R08:◁ R09:◁ R10:◁ R11:◁ R12:◁ R13:▷ R14:▷▷ R15:▷ R16:▷ "
+      },
+      "W1": {
+        "reachable": true,
+        "examplePath": "R01:◁ R02:◁ R03:◁ R04:◁ R05:◁ R06:◁ R07:◁ R08:◁ R09:◁ R10:◁ R11:◁ R12:◁ R13:◁ R14:◁ R15:◁ R16:◁ R17:◁ R18:◁ R19:◁ R20:◁ "
+      }
+    },
+    "winReachable": true,
+    "layers": [
+      1,
+      2,
+      4,
+      8,
+      11,
+      27,
+      40,
+      72,
+      95,
+      182,
+      270,
+      270,
+      402,
+      509,
+      1369,
+      2567,
+      2710,
+      7169,
+      10264,
+      14657
+    ],
+    "maxLayerSize": 14657,
+    "transitions": 87136,
+    "statesSeen": 40629,
+    "removedThresholdViolations": [],
+    "observedMeterStates": 62329
+  },
+  "errors": [],
+  "warnings": []
+}

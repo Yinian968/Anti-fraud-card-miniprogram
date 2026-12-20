@@ -1,0 +1,14 @@
+# 依赖 / 构建
+node_modules/
+miniprogram_npm/
+# 本地私有配置（含开发者工具本地设置）
+project.private.config.json
+# 密钥：任何情况都不要提交
+.cloudbase-keys.json
+.env
+.env.*
+# 系统文件
+.DS_Store
+Thumbs.db
+# 工具缓存
+.tcb-keys.json
